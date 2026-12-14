@@ -1,0 +1,18 @@
+# The party server as a user service: survives the terminal closing and restarts itself if it ever crashes.
+# The game is saved to data/state.json after every change, so a restart resumes exactly where it stopped.
+# deploy/install-service.sh fills in the paths. It has no [Install] section on purpose: it runs only when started,
+# never at login.
+
+[Unit]
+Description=Board Game Bingo LAN party server
+
+[Service]
+WorkingDirectory=@PROJECT_DIRECTORY@
+Environment=PATH=@NODE_DIRECTORY@:/usr/bin:/bin
+# Nobody touches the host computer during a party, and desktops suspend after a while idle, which would take the
+# game down. The inhibitor lives exactly as long as the server: stop the game and sleep works again.
+ExecStart=/usr/bin/systemd-inhibit --what=sleep:idle --mode=block --who="Board Game Bingo" --why="The LAN party game is running" @PROJECT_DIRECTORY@/node_modules/.bin/tsx server/index.ts
+Restart=always
+RestartSec=2
+# Node exits 143 on SIGTERM; that is how systemctl stop ends it, not a crash.
+SuccessExitStatus=143

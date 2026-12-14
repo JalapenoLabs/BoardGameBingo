@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Luckiest Guy', 'Nunito Variable', system-ui, sans-serif;
+  --font-sans: 'Nunito Variable', system-ui, sans-serif;
+
+  --color-snow: #fff8e7;
+  --color-gold: #ffd166;
+  --color-holly: #e63946;
+  --color-pine: #0e4d38;
+  --color-night: #04140f;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-snow);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(ellipse at top, #12573f 0%, transparent 60%),
+    radial-gradient(ellipse at bottom, #3b0d16 0%, transparent 55%),
+    var(--color-night);
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* Spacing helpers from the house style: put them on each item that needs a gap below it. */
+.relaxed:not(:last-child) {
+  margin-bottom: 1.5rem;
+}
+
+.compact:not(:last-child) {
+  margin-bottom: 0.75rem;
+}
+
+.level {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+/* Falling snow behind every screen. Transform and opacity only, so a GPU-less TV box keeps up. */
+.snowflake {
+  position: fixed;
+  top: -2rem;
+  pointer-events: none;
+  color: white;
+  opacity: 0.55;
+  animation: snowfall linear infinite;
+  z-index: 0;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate3d(2rem, 110vh, 0) rotate(360deg);
+  }
+}
+
+/* A called item still waiting to be marked breathes a gold ring, so nobody sits on a bingo by accident. */
+@keyframes called-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.called-ring {
+  animation: called-pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes bingo-ready {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.bingo-ready {
+  animation: bingo-ready 0.9s ease-in-out infinite;
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# The saved game holds guests' names and seat tokens.
+data/
+screenshots/
+.yarn/*
+!.yarn/releases
+*.log
